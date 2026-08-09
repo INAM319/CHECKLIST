@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyward — UK Study Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1E3D;
+  --navy-2:#122A52;
+  --royal:#2454E0;
+  --royal-2:#3D6BFF;
+  --sky:#4FB8F0;
+  --paper:#F3F7FC;
+  --paper-2:#E9F1FA;
+  --card:#FFFFFF;
+  --emerald:#12B76A;
+  --emerald-bg:#E7F9F1;
+  --amber:#F5A524;
+  --amber-bg:#FFF6E5;
+  --coral:#E5484D;
+  --coral-bg:#FDEAEA;
+  --ink:#0B1E3D;
+  --ink-soft:#5B6B85;
+  --ink-faint:#93A1B8;
+  --line:#E3EAF3;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow-sm:0 1px 2px rgba(11,30,61,0.06);
+  --shadow-md:0 8px 24px rgba(11,30,61,0.08);
+  --shadow-lg:0 20px 48px rgba(11,30,61,0.14);
+  --font-display:'Sora',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:
+    radial-gradient(1200px 600px at 100% -10%, #E8F2FD 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, #EEF3FE 0%, transparent 55%),
+    var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;letter-spacing:-0.01em;}
+p{margin:0;}
+button{font-family:var(--font-body);cursor:pointer;}
+::selection{background:var(--sky);color:#fff;}
+:focus-visible{outline:2px solid var(--royal-2);outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+/* ---------- Layout shell ---------- */
+.app{display:flex;min-height:100vh;}
+.sidebar{
+  width:236px;flex:none;background:linear-gradient(180deg,var(--navy) 0%, var(--navy-2) 100%);
+  color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 10px 22px;}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--sky),var(--royal-2));display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:17px;color:#fff;}
+.brand-sub{font-size:10.5px;color:#8CA3CC;letter-spacing:0.06em;text-transform:uppercase;margin-top:1px;}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#B9C6E4;
+  font-size:14px;font-weight:500;border:none;background:transparent;text-align:left;width:100%;
+  transition:background .15s ease, color .15s ease;
+}
+.nav-item svg{flex:none;opacity:0.85;}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.nav-item.active{background:rgba(255,255,255,0.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);}
+.nav-spacer{flex:1;}
+.nav-foot{padding:12px;font-size:11.5px;color:#6E82AC;line-height:1.5;border-top:1px solid rgba(255,255,255,0.08);margin-top:6px;padding-top:16px;}
+
+.main{flex:1;min-width:0;padding:28px 34px 100px;max-width:1180px;margin:0 auto;width:100%;}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap;}
+.page-title{font-size:26px;font-weight:700;}
+.page-sub{color:var(--ink-soft);font-size:14px;margin-top:3px;}
+
+.currency-toggle{
+  display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow-sm);gap:2px;
+}
+.currency-toggle button{
+  border:none;background:transparent;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-soft);
+  transition:background .18s ease, color .18s ease;
+}
+.currency-toggle button.active{background:var(--navy);color:#fff;}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--line);}
+.grid{display:grid;gap:16px;}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:1.4fr 1fr;}
+@media(max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr);} .grid-2{grid-template-columns:1fr;} .grid-3{grid-template-columns:1fr;}}
+
+/* ---------- Hero ---------- */
+.hero{
+  border-radius:24px;padding:30px 32px 26px;position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,var(--navy) 0%, #163363 55%, #1B3E7A 100%);
+  box-shadow:var(--shadow-lg);
+  margin-bottom:20px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 300px at 85% -20%, rgba(79,184,240,0.35), transparent 60%);
+  pointer-events:none;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;position:relative;z-index:1;}
+.hero-eyebrow{font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:#9FC1F2;font-weight:600;}
+.hero-title{font-size:27px;font-weight:700;margin-top:6px;}
+.hero-stage{margin-top:14px;display:flex;gap:22px;flex-wrap:wrap;}
+.hero-stat{}
+.hero-stat-label{font-size:11px;color:#9FC1F2;text-transform:uppercase;letter-spacing:0.08em;}
+.hero-stat-value{font-size:15px;font-weight:600;margin-top:3px;}
+.route-wrap{position:relative;z-index:1;margin-top:24px;}
+.route-svg{width:100%;height:auto;display:block;}
+.plane-icon{filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35));}
+.progress-row{display:flex;align-items:center;gap:14px;margin-top:20px;position:relative;z-index:1;}
+.progress-track{flex:1;height:10px;background:rgba(255,255,255,0.14);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sky),#8CE3C3);transition:width .6s cubic-bezier(.4,0,.2,1);}
+.progress-pct{font-family:var(--font-mono);font-weight:600;font-size:14px;min-width:44px;text-align:right;}
+
+/* ---------- Dashboard stat cards ---------- */
+.stat-card{padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;}
+.stat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.stat-label{font-size:12px;color:var(--ink-soft);font-weight:500;}
+.stat-value{font-size:21px;font-weight:700;font-family:var(--font-display);}
+.stat-foot{font-size:12px;color:var(--ink-faint);}
+
+.section-title{font-size:16px;font-weight:700;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
+.section-title .count{font-size:12px;font-weight:500;color:var(--ink-soft);background:var(--paper-2);padding:2px 9px;border-radius:99px;}
+
+/* ---------- Deadlines ---------- */
+.deadline-card{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);}
+.deadline-badge{font-family:var(--font-mono);font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;}
+
+/* ---------- Stage / Checklist ---------- */
+.stage{margin-bottom:14px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow-sm);}
+.stage.locked{opacity:0.55;}
+.stage-head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none;}
+.stage-num{
+  font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--royal);
+  background:var(--paper-2);width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.stage-num.done{background:var(--emerald-bg);color:var(--emerald);}
+.stage-titles{flex:1;min-width:0;}
+.stage-titles h3{font-size:15.5px;}
+.stage-titles p{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+.stage-progress-mini{width:110px;flex:none;}
+.stage-progress-track{height:6px;background:var(--paper-2);border-radius:99px;overflow:hidden;}
+.stage-progress-fill{height:100%;background:var(--royal-2);border-radius:99px;transition:width .4s ease;}
+.stage-progress-txt{font-size:11px;color:var(--ink-faint);margin-top:4px;text-align:right;font-family:var(--font-mono);}
+.chev{transition:transform .2s ease;flex:none;color:var(--ink-faint);}
+.stage.open .chev{transform:rotate(180deg);}
+.stage-body{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.stage.open .stage-body{max-height:4000px;}
+.stage-body-inner{padding:2px 20px 18px;}
+.disclaimer{
+  display:flex;gap:10px;background:var(--amber-bg);border:1px solid #F5DBA0;color:#8A5A00;
+  padding:11px 14px;border-radius:12px;font-size:12.5px;line-height:1.5;margin:8px 0 14px;
+}
+
+.task{display:flex;gap:12px;padding:12px 8px;border-top:1px solid var(--line);}
+.task:first-child{border-top:none;}
+.task-check{
+  width:22px;height:22px;border-radius:7px;border:2px solid #C7D3E6;flex:none;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;background:#fff;transition:all .15s ease;
+}
+.task-check.done{background:var(--emerald);border-color:var(--emerald);}
+.task-check svg{opacity:0;transform:scale(0.5);transition:all .15s ease;}
+.task-check.done svg{opacity:1;transform:scale(1);}
+.task-main{flex:1;min-width:0;}
+.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.task-title{font-size:14px;font-weight:600;}
+.task-title.done{color:var(--ink-faint);text-decoration:line-through;}
+.task-desc{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+.task-tags{display:flex;gap:6px;align-items:center;flex:none;}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:7px;white-space:nowrap;font-family:var(--font-mono);}
+.tag-deadline{background:var(--paper-2);color:var(--ink-soft);}
+.tag-deadline.soon{background:var(--amber-bg);color:#9A6400;}
+.tag-deadline.overdue{background:var(--coral-bg);color:var(--coral);}
+.tag-expense{background:var(--emerald-bg);color:#0C8A54;}
+.task-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.chip-btn{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:500;
+  color:var(--ink-soft);display:flex;align-items:center;gap:5px;transition:all .15s ease;
+}
+.chip-btn:hover{border-color:var(--royal-2);color:var(--royal);background:#F5F9FF;}
+.chip-btn.danger:hover{border-color:var(--coral);color:var(--coral);background:var(--coral-bg);}
+.task-expand{margin-top:10px;background:var(--paper);border-radius:12px;padding:12px;display:none;gap:10px;flex-direction:column;}
+.task-expand.open{display:flex;}
+.field-row{display:flex;gap:8px;flex-wrap:wrap;}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:110px;}
+.field label{font-size:11px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.03em;}
+.field input,.field select,.field textarea{
+  border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;font-family:var(--font-body);
+  background:#fff;color:var(--ink);
+}
+.field textarea{resize:vertical;min-height:50px;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--royal-2);}
+.expand-save{align-self:flex-end;background:var(--navy);color:#fff;border:none;border-radius:9px;padding:8px 16px;font-size:12.5px;font-weight:600;}
+.expand-save:hover{background:var(--royal);}
+
+.add-task-row{padding:12px 8px 4px;}
+.add-task-btn{
+  display:flex;align-items:center;gap:8px;width:100%;justify-content:center;padding:10px;border-radius:11px;
+  border:1.5px dashed #C7D3E6;background:transparent;color:var(--royal);font-weight:600;font-size:13px;
+}
+.add-task-btn:hover{background:#F5F9FF;border-color:var(--royal-2);}
+.add-task-form{display:none;flex-direction:column;gap:8px;background:var(--paper);border-radius:12px;padding:12px;margin-top:8px;}
+.add-task-form.open{display:flex;}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;padding-left:6px;margin-top:6px;}
+.timeline-item{position:relative;padding:0 0 26px 34px;}
+.timeline-item::before{
+  content:"";position:absolute;left:9px;top:22px;bottom:-4px;width:2px;background:var(--line);
+}
+.timeline-item:last-child::before{display:none;}
+.timeline-dot{position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--line);}
+.timeline-dot.done{background:var(--emerald);border-color:var(--emerald);}
+.timeline-dot.current{background:var(--royal-2);border-color:var(--royal-2);box-shadow:0 0 0 4px rgba(36,84,224,0.15);}
+.timeline-dot.attention{background:var(--coral);border-color:var(--coral);}
+.timeline-label{font-size:14px;font-weight:600;}
+.timeline-label.faint{color:var(--ink-faint);font-weight:500;}
+.timeline-sub{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+
+/* ---------- Spending ---------- */
+.total-card{padding:26px 28px;background:linear-gradient(120deg,var(--navy),#173568);color:#fff;border-radius:22px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;}
+.total-card::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 100% 0%, rgba(79,184,240,0.3), transparent 60%);}
+.total-label{font-size:12px;color:#9FC1F2;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;position:relative;}
+.total-amount{font-family:var(--font-display);font-size:38px;font-weight:800;margin-top:8px;position:relative;}
+.total-alt{font-size:13px;color:#B9CBEF;margin-top:6px;font-family:var(--font-mono);position:relative;}
+.rate-pill{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:rgba(255,255,255,0.1);padding:6px 12px;border-radius:99px;font-size:12px;position:relative;}
+
+.bar-row{display:flex;align-items:center;gap:12px;padding:9px 0;}
+.bar-label{width:96px;flex:none;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+.bar-track{flex:1;height:10px;background:var(--paper-2);border-radius:99px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:99px;transition:width .5s ease;}
+.bar-amount{width:88px;flex:none;text-align:right;font-family:var(--font-mono);font-size:12.5px;font-weight:600;}
+
+.expense-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line);}
+.expense-row:first-child{border-top:none;}
+.expense-cat-dot{width:9px;height:9px;border-radius:50%;flex:none;}
+.expense-info{flex:1;min-width:0;}
+.expense-title{font-size:13.5px;font-weight:600;}
+.expense-meta{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+.expense-amount{font-family:var(--font-mono);font-weight:700;font-size:14px;flex:none;}
+.expense-tools{display:flex;gap:4px;flex:none;}
+.icon-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);}
+.icon-btn:hover{color:var(--royal);border-color:var(--royal-2);}
+
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.filter-bar select,.filter-bar input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;background:#fff;font-family:var(--font-body);}
+
+/* ---------- Flight card ---------- */
+.boarding-pass{
+  border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-md);
+}
+.bp-top{background:linear-gradient(120deg,var(--navy),#1B3E7A);color:#fff;padding:24px 26px 30px;position:relative;}
+.bp-route{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.bp-city{}
+.bp-code{font-family:var(--font-mono);font-size:32px;font-weight:700;letter-spacing:0.02em;}
+.bp-cityname{font-size:12.5px;color:#B9CBEF;margin-top:2px;}
+.bp-plane{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:0 10px;}
+.bp-dashline{position:absolute;left:8%;right:8%;top:50%;border-top:2px dashed rgba(255,255,255,0.35);}
+.bp-meta{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap;}
+.bp-meta-item{}
+.bp-meta-label{font-size:10.5px;color:#8FA9DA;text-transform:uppercase;letter-spacing:0.07em;}
+.bp-meta-value{font-size:13.5px;font-weight:600;margin-top:3px;font-family:var(--font-mono);}
+.bp-perf{position:relative;height:0;}
+.bp-perf::before{
+  content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:16px;
+  background:radial-gradient(circle 8px at 0 0, transparent 8px, var(--paper) 8.5px) top left / 16px 16px repeat-x;
+}
+.bp-bottom{padding:18px 26px 22px;}
+
+/* ---------- Settings ---------- */
+.settings-block{padding:20px 22px;margin-bottom:16px;}
+.settings-block h3{font-size:14.5px;margin-bottom:14px;}
+.settings-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.btn{border:none;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--royal);}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--royal-2);color:var(--royal);}
+.btn-danger{background:var(--coral-bg);color:var(--coral);border:1px solid #F3C6C7;}
+
+/* ---------- Empty state ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;text-align:center;gap:12px;}
+.empty h4{font-size:15px;}
+.empty p{font-size:13px;color:var(--ink-soft);max-width:300px;}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:13px;font-weight:500;
+  box-shadow:var(--shadow-lg);z-index:200;transition:all .25s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:8px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ---------- mobile ---------- */
+.bottom-nav{display:none;}
+@media(max-width:860px){
+  .sidebar{display:none;}
+  .main{padding:18px 16px 92px;}
+  .bottom-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -4px 16px rgba(11,30,61,0.06);
+  }
+  .bottom-nav button{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--ink-faint);
+    font-size:10.5px;font-weight:600;padding:4px 0;
+  }
+  .bottom-nav button.active{color:var(--royal);}
+  .hero-title{font-size:22px;}
+  .bp-code{font-size:24px;}
+}
+.page{display:none;}
+.page.active{display:block;animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.stage-lock-note{font-size:11.5px;color:var(--ink-faint);padding:0 20px 14px;}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar (desktop) -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2 16L22 8L14 22L12 15L2 16Z" fill="white"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Skyward</div>
+        <div class="brand-sub">PK → UK Journey</div>
+      </div>
+    </div>
+    <button class="nav-item active" data-page="dashboard">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-item" data-page="checklist">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      My Checklist
+    </button>
+    <button class="nav-item" data-page="timeline">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      Journey Timeline
+    </button>
+    <button class="nav-item" data-page="spending">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      My Spending
+    </button>
+    <button class="nav-item" data-page="travel">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16L22 8L14 22L12 15L2 16Z"/></svg>
+      Travel &amp; Flight
+    </button>
+    <button class="nav-item" data-page="settings">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </button>
+    <div class="nav-spacer"></div>
+    <div class="nav-foot">Your personal flight plan from Pakistan to your new life in the UK.</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main" id="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section class="page active" id="page-dashboard">
+      <div class="topbar">
+        <div>
+          <div class="page-title" id="dash-greeting">Your UK Study Journey</div>
+          <div class="page-sub">Track every step from Pakistan to campus.</div>
+        </div>
+        <div class="currency-toggle" id="currency-toggle-dash"></div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-eyebrow">Current stage</div>
+            <div class="hero-title" id="hero-stage-title">—</div>
+            <div class="hero-stage">
+              <div class="hero-stat">
+                <div class="hero-stat-label">Next step</div>
+                <div class="hero-stat-value" id="hero-next-step">—</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">Days to departure</div>
+                <div class="hero-stat-value" id="hero-days">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="route-wrap">
+          <svg class="route-svg" viewBox="0 0 700 130" id="route-svg">
+            <path id="route-path" d="M40,95 C 200,10 480,10 640,95" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round"/>
+            <text x="30" y="118" fill="#CFE0F9" font-size="12" font-family="JetBrains Mono">🇵🇰 PK</text>
+            <text x="612" y="118" fill="#CFE0F9" font-size="12" font-family="JetBrains Mono">🇬🇧 UK</text>
+            <g id="plane-group" class="plane-icon">
+              <circle r="15" fill="#4FB8F0" opacity="0.25"/>
+              <g transform="rotate(0)">
+                <path d="M-9,0 L8,-3 L11,0 L8,3 Z" fill="#fff"/>
+                <path d="M-2,-1 L-7,-7 L-4,-7 L2,-1.5Z" fill="#fff"/>
+                <path d="M-2,1 L-7,7 L-4,7 L2,1.5Z" fill="#fff"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" id="hero-progress-fill" style="width:0%"></div></div>
+          <div class="progress-pct" id="hero-progress-pct">0%</div>
+        </div>
+      </div>
+
+      <div class="grid grid-4" id="dash-stats"></div>
+
+      <div class="section-title">🔔 Upcoming <span class="count" id="upcoming-count">0</span></div>
+      <div id="dash-deadlines" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+      <div class="section-title">Spending by category</div>
+      <div class="card" style="padding:18px 20px;" id="dash-bars"></div>
+    </section>
+
+    <!-- ===================== CHECKLIST ===================== -->
+    <section class="page" id="page-checklist">
+      <div class="topbar">
+        <div>
+          <div class="page-title">My Checklist</div>
+          <div class="page-sub" id="checklist-sub">—</div>
+        </div>
+        <div class="currency-toggle" id="currency-toggle-checklist"></div>
+      </div>
+      <div id="stages-container"></div>
+    </section>
+
+    <!-- ===================== TIMELINE ===================== -->
+    <section class="page" id="page-timeline">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Journey Timeline</div>
+          <div class="page-sub">Pakistan → University → CAS → Visa → Flight → UK</div>
+        </div>
+      </div>
+      <div class="card" style="padding:22px 24px;">
+        <div class="timeline" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== SPENDING ===================== -->
+    <section class="page" id="page-spending">
+      <div class="topbar">
+        <div>
+          <div class="page-title">My Spending</div>
+          <div class="page-sub">Every rupee and pound of the journey, tracked.</div>
+        </div>
+        <div class="currency-toggle" id="currency-toggle-spending"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="total-card">
+          <div class="total-label">💰 Total journey cost</div>
+          <div class="total-amount" id="spend-total-main">£0</div>
+          <div class="total-alt" id="spend-total-alt">₨ 0</div>
+          <div class="rate-pill">⇄ 1 GBP = ₨ <span id="rate-pill-val">370</span></div>
+        </div>
+        <div class="card" style="padding:20px 22px;">
+          <h3 style="font-size:14.5px;margin-bottom:12px;">Breakdown by category</h3>
+          <div id="spend-bars"></div>
+        </div>
+      </div>
+
+      <div class="section-title">Expense history</div>
+      <div class="filter-bar">
+        <select id="filter-category"><option value="">All categories</option></select>
+        <select id="filter-sort">
+          <option value="date-desc">Newest first</option>
+          <option value="date-asc">Oldest first</option>
+          <option value="amount-desc">Amount: high to low</option>
+          <option value="amount-asc">Amount: low to high</option>
+        </select>
+        <input type="text" id="filter-search" placeholder="Search expenses…">
+      </div>
+      <div class="card" id="expense-list-card" style="padding:6px 18px;"></div>
+    </section>
+
+    <!-- ===================== TRAVEL & FLIGHT ===================== -->
+    <section class="page" id="page-travel">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Travel &amp; Flight</div>
+          <div class="page-sub">Your boarding pass to a new chapter.</div>
+        </div>
+      </div>
+
+      <div class="boarding-pass" style="margin-bottom:22px;">
+        <div class="bp-top">
+          <div class="bp-route">
+            <div class="bp-city">
+              <div class="bp-code" id="bp-dep-code">LHE</div>
+              <div class="bp-cityname" id="bp-dep-city">Lahore, Pakistan</div>
+            </div>
+            <div class="bp-plane">
+              <div class="bp-dashline"></div>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" style="position:relative;"><path d="M2 16L22 8L14 22L12 15L2 16Z"/></svg>
+            </div>
+            <div class="bp-city" style="text-align:right;">
+              <div class="bp-code" id="bp-arr-code">LHR</div>
+              <div class="bp-cityname" id="bp-arr-city">London, UK</div>
+            </div>
+          </div>
+          <div class="bp-meta">
+            <div class="bp-meta-item"><div class="bp-meta-label">Date</div><div class="bp-meta-value" id="bp-date">Not set</div></div>
+            <div class="bp-meta-item"><div class="bp-meta-label">Airline</div><div class="bp-meta-value" id="bp-airline">—</div></div>
+            <div class="bp-meta-item"><div class="bp-meta-label">Flight no.</div><div class="bp-meta-value" id="bp-flightno">—</div></div>
+            <div class="bp-meta-item"><div class="bp-meta-label">Departs</div><div class="bp-meta-value" id="bp-deptime">—</div></div>
+            <div class="bp-meta-item"><div class="bp-meta-label">Arrives</div><div class="bp-meta-value" id="bp-arrtime">—</div></div>
+          </div>
+        </div>
+        <div class="bp-perf"></div>
+        <div class="bp-bottom">
+          <div class="field-row">
+            <div class="field"><label>Baggage allowance</label><div id="bp-baggage" style="font-size:13.5px;font-weight:600;padding-top:4px;">—</div></div>
+            <div class="field"><label>Booking cost</label><div id="bp-cost" style="font-size:13.5px;font-weight:600;padding-top:4px;">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="chip-btn" id="edit-flight-btn" style="margin-bottom:18px;">✏️ Edit flight details</button>
+      <div class="card add-task-form" id="flight-form" style="padding:16px;"></div>
+
+      <div class="section-title">Before You Fly — Documents</div>
+      <div class="card" id="docs-checklist" style="padding:6px 18px;"></div>
+
+      <div class="section-title">Before You Fly — Packing</div>
+      <div class="card" id="packing-checklist" style="padding:6px 18px;"></div>
+    </section>
+
+    <!-- ===================== SETTINGS ===================== -->
+    <section class="page" id="page-settings">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Settings</div>
+          <div class="page-sub">Your profile, currency and data.</div>
+        </div>
+      </div>
+
+      <div class="card settings-block">
+        <h3>Currency &amp; exchange rate</h3>
+        <div class="field-row">
+          <div class="field">
+            <label>Display currency</label>
+            <select id="settings-currency"><option value="GBP">GBP (£)</option><option value="PKR">PKR (₨)</option></select>
+          </div>
+          <div class="field">
+            <label>1 GBP equals (PKR)</label>
+            <input type="number" id="settings-rate" min="1" step="0.5">
+          </div>
+        </div>
+      </div>
+
+      <div class="card settings-block">
+        <h3>Profile</h3>
+        <div class="field-row">
+          <div class="field"><label>Name</label><input type="text" id="p-name" placeholder="Your name"></div>
+          <div class="field"><label>University</label><input type="text" id="p-university" placeholder="e.g. University of Manchester"></div>
+        </div>
+        <div class="field-row" style="margin-top:10px;">
+          <div class="field"><label>Course</label><input type="text" id="p-course" placeholder="e.g. MSc Data Science"></div>
+          <div class="field"><label>Intake</label><input type="text" id="p-intake" placeholder="e.g. September 2026"></div>
+        </div>
+        <div class="field-row" style="margin-top:10px;">
+          <div class="field"><label>Departure city</label><input type="text" id="p-depcity" placeholder="e.g. Lahore"></div>
+          <div class="field"><label>UK destination</label><input type="text" id="p-ukcity" placeholder="e.g. Manchester"></div>
+        </div>
+        <div class="settings-actions"><button class="btn btn-primary" id="save-profile-btn">Save profile</button></div>
+      </div>
+
+      <div class="card settings-block">
+        <h3>Your data</h3>
+        <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;">Export your progress or start fresh. Data is saved automatically to your account.</p>
+        <div class="settings-actions">
+          <button class="btn btn-ghost" id="export-expenses-btn">Export expenses (CSV)</button>
+          <button class="btn btn-ghost" id="export-checklist-btn">Export checklist (JSON)</button>
+          <button class="btn btn-danger" id="reset-btn">Reset journey</button>
+        </div>
+      </div>
+
+      <div class="card settings-block" style="background:var(--amber-bg);border-color:#F5DBA0;">
+        <p style="font-size:12.5px;color:#8A5A00;line-height:1.6;">⚠️ Visa requirements, fees and rules can change. Always verify current information through official UK government sources (gov.uk) before making decisions.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="dashboard">🏠<span>Home</span></button>
+  <button data-page="checklist">✅<span>Checklist</span></button>
+  <button data-page="spending">💰<span>Spending</span></button>
+  <button data-page="timeline">🧭<span>Journey</span></button>
+  <button data-page="settings">⚙️<span>Settings</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA MODEL
+   ============================================================ */
+const CATEGORIES = [
+  {id:'university', label:'University', color:'#2454E0'},
+  {id:'visa', label:'Visa', color:'#12B76A'},
+  {id:'documents', label:'Documents', color:'#F5A524'},
+  {id:'medical', label:'Medical', color:'#E5484D'},
+  {id:'travel', label:'Travel', color:'#4FB8F0'},
+  {id:'accommodation', label:'Accommodation', color:'#8B5CF6'},
+  {id:'transport', label:'Transport', color:'#0EA5B7'},
+  {id:'other', label:'Other', color:'#93A1B8'},
+];
+const catMap = Object.fromEntries(CATEGORIES.map(c=>[c.id,c]));
+
+function uid(){ return 't' + Math.random().toString(36).slice(2,10); }
+
+function defaultTask(title, desc){ return {id:uid(), title, desc:desc||'', done:false, deadline:'', notes:'', expense:null, custom:false}; }
+
+function defaultState(){
+  return {
+    profile:{name:'',university:'',course:'',intake:'',depCity:'Lahore',ukCity:'London'},
+    currency:'GBP',
+    exchangeRate:370,
+    stages:[
+      {id:'university', title:'University & Course', icon:'🎓', desc:'Research, apply, and secure your offer.', tasks:[
+        defaultTask('Research UK universities','Shortlist universities matching your course and budget.'),
+        defaultTask('Select course','Confirm the exact course and department.'),
+        defaultTask('Check entry requirements','Academic, English language, and portfolio requirements.'),
+        defaultTask('Submit university application','Apply via UCAS or direct application.'),
+        defaultTask('Receive offer letter','Conditional or unconditional offer.'),
+        defaultTask('Pay required university deposit','Secure your place with a deposit.'),
+        defaultTask('Receive unconditional offer','All conditions met and confirmed.'),
+      ]},
+      {id:'cas', title:'CAS Preparation', icon:'📄', desc:'Confirmation of Acceptance for Studies.', tasks:[
+        defaultTask('Accept university offer','Formally accept your offer.'),
+        defaultTask('Prepare CAS documents','Gather documents the university requires.'),
+        defaultTask('Pay required fees/deposit','Tuition deposit as required for CAS.'),
+        defaultTask('Provide financial evidence if required','Bank statements or sponsor letters.'),
+        defaultTask('Complete university CAS requirements','Any remaining university checks.'),
+        defaultTask('Receive CAS','Your CAS number is issued.'),
+      ]},
+      {id:'visa', title:'UK Student Visa', icon:'🛂', desc:'Apply for your Student visa.', disclaimer:true, tasks:[
+        defaultTask('Check current Student visa requirements','Rules change — verify on gov.uk.'),
+        defaultTask('Prepare passport','Valid for the length of your course.'),
+        defaultTask('Prepare CAS','Have your CAS reference ready.'),
+        defaultTask('Prepare financial documents','28-day maintained bank balance, etc.'),
+        defaultTask('Prepare TB test certificate if applicable','Required for some countries.'),
+        defaultTask('Complete online visa application','On the gov.uk website.'),
+        defaultTask('Pay visa application fee','Standard Student visa fee.'),
+        defaultTask('Pay Immigration Health Surcharge','Access to the NHS while studying.'),
+        defaultTask('Book biometric appointment','At your nearest visa application centre.'),
+        defaultTask('Attend biometric appointment','Fingerprints and photo.'),
+        defaultTask('Submit required documents','Upload or courier as instructed.'),
+        defaultTask('Track visa application','Monitor application status.'),
+        defaultTask('Receive visa decision','Approval and vignette/eVisa.'),
+      ]},
+      {id:'travelprep', title:'Travel Preparation', icon:'🧳', desc:'Before You Fly — documents & packing.', tasks:[
+        defaultTask('Passport ready','Original passport with visa.'),
+        defaultTask('Visa ready','Printed/eVisa share code.'),
+        defaultTask('CAS printed','Physical copy for reference.'),
+        defaultTask('Accommodation confirmation','Booking confirmation letter.'),
+        defaultTask('Financial documents','Copies for arrival if asked.'),
+        defaultTask('TB certificate','If applicable to your country.'),
+        defaultTask('Travel insurance','Cover until UK arrival.'),
+        defaultTask('Book flight','Confirm your ticket.'),
+      ]},
+      {id:'arrival', title:'UK Arrival', icon:'🇬🇧', desc:'Welcome to the UK — settle in.', tasks:[
+        defaultTask('Collect baggage','On landing at the UK airport.'),
+        defaultTask('Get from airport to accommodation','Pre-booked transfer or taxi.'),
+        defaultTask('Check into accommodation','Get your keys and orientation.'),
+        defaultTask('Register with university','Complete arrival registration.'),
+        defaultTask('Attend orientation','Welcome week sessions.'),
+        defaultTask('Get student ID','Campus card for access & library.'),
+        defaultTask('Open bank account','UK bank account for daily life.'),
+        defaultTask('Get UK SIM','Local number and data.'),
+        defaultTask('Register with GP if needed','Local doctor registration.'),
+        defaultTask('Set up transportation','Bus pass / rail card.'),
+        defaultTask('Complete university enrollment','Finalise enrollment formally.'),
+      ]},
+    ],
+    docs:[
+      defaultTask('Passport'), defaultTask('Visa'), defaultTask('CAS'),
+      defaultTask('University offer letter'), defaultTask('Accommodation confirmation'),
+      defaultTask('Financial documents'), defaultTask('TB certificate'),
+      defaultTask('Travel insurance'), defaultTask('Important university documents'),
+    ],
+    packing:[
+      defaultTask('Clothes'), defaultTask('Medicines'), defaultTask('Electronics'),
+      defaultTask('Chargers/adapters'), defaultTask('Documents'),
+      defaultTask('Winter clothing'), defaultTask('Personal essentials'),
+    ],
+    flight:{depCountry:'Pakistan',depCity:'Lahore',depCode:'LHE',arrCountry:'United Kingdom',arrCity:'London',arrCode:'LHR',date:'',airline:'',flightNumber:'',depTime:'',arrTime:'',baggage:'',cost:'',costCurrency:'GBP'},
+    openStage:'university',
+  };
+}
+
+let state = null;
+let dirty = false;
+
+/* ============================================================
+   PERSISTENCE
+   ============================================================ */
+async function loadState(){
+  try{
+    const res = await window.storage.get('journey-state', false);
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      state = Object.assign(defaultState(), parsed);
+    } else {
+      state = defaultState();
+    }
+  }catch(e){
+    state = defaultState();
+  }
+  render();
+}
+
+let saveTimer=null;
+let pendingSave=false;
+function saveState(showToast){
+  clearTimeout(saveTimer);
+  pendingSave = true;
+  saveTimer = setTimeout(()=>flushSave(showToast), 250);
+}
+async function flushSave(showToast){
+  clearTimeout(saveTimer);
+  if(!pendingSave) return;
+  try{
+    await window.storage.set('journey-state', JSON.stringify(state), false);
+    pendingSave = false;
+    if(showToast) toast('Saved');
+  }catch(e){
+    toast('Could not save — check connection');
+  }
+}
+// Flush any pending save immediately if the user leaves or closes the tab
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') flushSave(false); });
+window.addEventListener('pagehide', ()=>flushSave(false));
+window.addEventListener('beforeunload', ()=>flushSave(false));
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function fmtMoney(amount, currency){
+  const sym = currency==='GBP' ? '£' : '₨';
+  const n = Math.round(amount * 100)/100;
+  return sym + n.toLocaleString('en-US', {maximumFractionDigits: currency==='PKR'?0:2});
+}
+function convert(amount, fromCur, toCur){
+  if(fromCur===toCur) return amount;
+  if(fromCur==='GBP' && toCur==='PKR') return amount * state.exchangeRate;
+  if(fromCur==='PKR' && toCur==='GBP') return amount / state.exchangeRate;
+  return amount;
+}
+function allTasks(){
+  let list = [];
+  state.stages.forEach(s=>s.tasks.forEach(t=>list.push({...t, stageId:s.id})));
+  return list;
+}
+function allExpenseTasks(){
+  return allTasks().filter(t=>t.expense);
+}
+function stageProgress(stage){
+  if(!stage.tasks.length) return 0;
+  return Math.round(stage.tasks.filter(t=>t.done).length / stage.tasks.length * 100);
+}
+function overallProgress(){
+  const tasks = allTasks();
+  if(!tasks.length) return 0;
+  return Math.round(tasks.filter(t=>t.done).length / tasks.length * 100);
+}
+function currentStage(){
+  return state.stages.find(s=>stageProgress(s)<100) || state.stages[state.stages.length-1];
+}
+function nextTask(){
+  const cs = currentStage();
+  const nt = cs.tasks.find(t=>!t.done);
+  return nt ? {task:nt, stage:cs} : null;
+}
+function daysUntil(dateStr){
+  if(!dateStr) return null;
+  const d = new Date(dateStr);
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  d.setHours(0,0,0,0);
+  return Math.round((d-now)/(1000*60*60*24));
+}
+function totalSpentIn(currency){
+  let total = 0;
+  allExpenseTasks().forEach(t=>{ total += convert(t.expense.amount, t.expense.currency, currency); });
+  return total;
+}
+function categoryTotals(currency){
+  const totals = {};
+  CATEGORIES.forEach(c=>totals[c.id]=0);
+  allExpenseTasks().forEach(t=>{
+    const cat = t.expense.category || 'other';
+    totals[cat] = (totals[cat]||0) + convert(t.expense.amount, t.expense.currency, currency);
+  });
+  return totals;
+}
+function findTask(taskId){
+  for(const s of state.stages){
+    const t = s.tasks.find(x=>x.id===taskId);
+    if(t) return {task:t, stage:s};
+  }
+  return null;
+}
+function esc(str){
+  return (str||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ============================================================
+   ROUTING
+   ============================================================ */
+let currentPage = 'dashboard';
+function goToPage(page){
+  currentPage = page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-item, .bottom-nav button').forEach(b=>{
+  b.addEventListener('click', ()=>goToPage(b.dataset.page));
+});
+
+/* ============================================================
+   CURRENCY TOGGLES
+   ============================================================ */
+function renderCurrencyToggles(){
+  const html = `<button data-cur="GBP">£ GBP</button><button data-cur="PKR">₨ PKR</button>`;
+  ['currency-toggle-dash','currency-toggle-checklist','currency-toggle-spending'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.innerHTML = html;
+    el.querySelectorAll('button').forEach(b=>{
+      b.classList.toggle('active', b.dataset.cur===state.currency);
+      b.addEventListener('click', ()=>{
+        state.currency = b.dataset.cur;
+        saveState();
+        render();
+      });
+    });
+  });
+}
+
+/* ============================================================
+   RENDER: DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const name = state.profile.name ? state.profile.name.split(' ')[0] : '';
+  document.getElementById('dash-greeting').textContent = name ? `Welcome back, ${name}` : 'Your UK Study Journey';
+
+  const cs = currentStage();
+  document.getElementById('hero-stage-title').textContent = `${cs.icon} ${cs.title}`;
+  const nt = nextTask();
+  document.getElementById('hero-next-step').textContent = nt ? nt.task.title : 'All tasks complete 🎉';
+
+  const flightDays = daysUntil(state.flight.date);
+  document.getElementById('hero-days').textContent = flightDays===null ? 'Not booked' : (flightDays>=0 ? flightDays+' days' : 'Departed');
+
+  const pct = overallProgress();
+  document.getElementById('hero-progress-fill').style.width = pct+'%';
+  document.getElementById('hero-progress-pct').textContent = pct+'%';
+
+  // plane position along path
+  try{
+    const path = document.getElementById('route-path');
+    const len = path.getTotalLength();
+    const pt = path.getPointAtLength(len*(pct/100));
+    const pt2 = path.getPointAtLength(Math.max(0,len*(pct/100)-2));
+    const angle = Math.atan2(pt.y-pt2.y, pt.x-pt2.x) * 180/Math.PI;
+    const plane = document.getElementById('plane-group');
+    plane.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+    plane.querySelector('g').setAttribute('transform', `rotate(${angle})`);
+  }catch(e){}
+
+  const tasks = allTasks();
+  const done = tasks.filter(t=>t.done).length;
+  const total = totalSpentIn(state.currency);
+
+  const stats = [
+    {label:'Journey progress', value:pct+'%', icon:'🧭', bg:'var(--paper-2)', foot: done+' of '+tasks.length+' tasks'},
+    {label:'Tasks completed', value:done+' / '+tasks.length, icon:'✅', bg:'var(--emerald-bg)', foot: (tasks.length-done)+' remaining'},
+    {label:'Total spending', value:fmtMoney(total,state.currency), icon:'💰', bg:'var(--amber-bg)', foot: 'Across '+allExpenseTasks().length+' expenses'},
+    {label:'Next step', value: nt ? nt.task.title : 'Done!', icon:'✈️', bg:'var(--paper-2)', foot: nt ? nt.stage.title : 'Journey complete'},
+  ];
+  document.getElementById('dash-stats').innerHTML = stats.map(s=>`
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:${s.bg};font-size:16px;">${s.icon}</div>
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-value" title="${esc(s.value)}" style="font-size:${s.value.length>14?'15px':'21px'};">${esc(s.value)}</div>
+      <div class="stat-foot">${esc(s.foot)}</div>
+    </div>
+  `).join('');
+
+  // upcoming deadlines
+  const withDeadlines = allTasks().filter(t=>t.deadline && !t.done).map(t=>({...t, days:daysUntil(t.deadline)})).sort((a,b)=>a.days-b.days).slice(0,5);
+  document.getElementById('upcoming-count').textContent = withDeadlines.length;
+  const dEl = document.getElementById('dash-deadlines');
+  if(!withDeadlines.length){
+    dEl.innerHTML = `<div class="card empty" style="padding:26px;"><h4>No deadlines set</h4><p>Add deadlines to tasks in your checklist to see them here.</p></div>`;
+  }else{
+    dEl.innerHTML = withDeadlines.map(t=>{
+      let cls='', txt='';
+      if(t.days<0){cls='overdue';txt='Overdue';}
+      else if(t.days===0){cls='soon';txt='Due today';}
+      else if(t.days<=7){cls='soon';txt='Due in '+t.days+' days';}
+      else {txt='Due in '+t.days+' days';}
+      return `<div class="deadline-card">
+        <div style="flex:1;"><div style="font-weight:600;font-size:13.5px;">${esc(t.title)}</div><div style="font-size:11.5px;color:var(--ink-soft);margin-top:2px;">${esc(t.deadline)}</div></div>
+        <div class="deadline-badge tag-deadline ${cls}">${txt}</div>
+      </div>`;
+    }).join('');
+  }
+
+  renderBarChart('dash-bars');
+}
+
+function renderBarChart(containerId){
+  const totals = categoryTotals(state.currency);
+  const max = Math.max(1, ...Object.values(totals));
+  const el = document.getElementById(containerId);
+  const rows = CATEGORIES.filter(c=>totals[c.id]>0);
+  if(!rows.length){
+    el.innerHTML = `<div class="empty" style="padding:20px;"><h4>No expenses yet</h4><p>Add an expense to any task to see your spending breakdown here.</p></div>`;
+    return;
+  }
+  el.innerHTML = rows.map(c=>`
+    <div class="bar-row">
+      <div class="bar-label">${esc(c.label)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(totals[c.id]/max*100)}%;background:${c.color};"></div></div>
+      <div class="bar-amount">${fmtMoney(totals[c.id], state.currency)}</div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   RENDER: CHECKLIST
+   ============================================================ */
+function categoryOptionsHTML(selected){
+  return CATEGORIES.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${c.label}</option>`).join('');
+}
+
+function taskHTML(task, stage){
+  const isOpen = task._expanded;
+  const deadlineDays = task.deadline ? daysUntil(task.deadline) : null;
+  let deadlineTag = '';
+  if(task.deadline){
+    let cls='';
+    if(deadlineDays<0) cls='overdue'; else if(deadlineDays<=7) cls='soon';
+    deadlineTag = `<span class="tag tag-deadline ${cls}">📅 ${esc(task.deadline)}</span>`;
+  }
+  const expenseTag = task.expense ? `<span class="tag tag-expense">💷 ${fmtMoney(convert(task.expense.amount, task.expense.currency, state.currency), state.currency)}</span>` : '';
+  return `
+  <div class="task" data-task-id="${task.id}">
+    <button class="task-check ${task.done?'done':''}" data-action="toggle" data-task="${task.id}" aria-label="Mark complete">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+    </button>
+    <div class="task-main">
+      <div class="task-top">
+        <div>
+          <div class="task-title ${task.done?'done':''}">${esc(task.title)}</div>
+          ${task.desc?`<div class="task-desc">${esc(task.desc)}</div>`:''}
+        </div>
+        <div class="task-tags">${deadlineTag}${expenseTag}</div>
+      </div>
+      <div class="task-actions">
+        <button class="chip-btn" data-action="expand" data-task="${task.id}">✏️ Edit</button>
+        ${task.custom?`<button class="chip-btn danger" data-action="delete-task" data-task="${task.id}">🗑️ Remove</button>`:''}
+      </div>
+      <div class="task-expand ${isOpen?'open':''}" data-expand="${task.id}">
+        <div class="field-row">
+          <div class="field"><label>Deadline</label><input type="date" data-field="deadline" data-task="${task.id}" value="${task.deadline||''}"></div>
+          <div class="field"><label>Notes</label><input type="text" data-field="notes" data-task="${task.id}" value="${esc(task.notes||'')}" placeholder="Add a note…"></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.03em;margin-top:2px;">Expense</div>
+        <div class="field-row">
+          <div class="field"><label>Amount</label><input type="number" min="0" step="0.01" data-field="exp-amount" data-task="${task.id}" value="${task.expense?task.expense.amount:''}" placeholder="0"></div>
+          <div class="field"><label>Currency</label>
+            <select data-field="exp-currency" data-task="${task.id}">
+              <option value="GBP" ${task.expense&&task.expense.currency==='GBP'?'selected':''}>GBP £</option>
+              <option value="PKR" ${task.expense&&task.expense.currency==='PKR'?'selected':''}>PKR ₨</option>
+            </select>
+          </div>
+          <div class="field"><label>Category</label><select data-field="exp-category" data-task="${task.id}">${categoryOptionsHTML(task.expense?task.expense.category:'other')}</select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Description</label><input type="text" data-field="exp-desc" data-task="${task.id}" value="${task.expense?esc(task.expense.description||''):''}" placeholder="e.g. TB test"></div>
+          <div class="field"><label>Date</label><input type="date" data-field="exp-date" data-task="${task.id}" value="${task.expense?task.expense.date||'':''}"></div>
+        </div>
+        <button class="expand-save" data-action="save-task" data-task="${task.id}">Save</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function stageHTML(stage, idx){
+  const pct = stageProgress(stage);
+  const isOpen = state.openStage===stage.id;
+  const isLocked = idx>0 && stageProgress(state.stages[idx-1])<100 && pct===0;
+  return `
+  <div class="stage ${isOpen?'open':''} ${isLocked?'locked':''}" data-stage="${stage.id}">
+    <div class="stage-head" data-action="toggle-stage" data-stage="${stage.id}">
+      <div class="stage-num ${pct===100?'done':''}">${pct===100?'✓':String(idx+1).padStart(2,'0')}</div>
+      <div class="stage-titles">
+        <h3>${stage.icon} ${esc(stage.title)}</h3>
+        <p>${esc(stage.desc)}</p>
+      </div>
+      <div class="stage-progress-mini">
+        <div class="stage-progress-track"><div class="stage-progress-fill" style="width:${pct}%"></div></div>
+        <div class="stage-progress-txt">${pct}%</div>
+      </div>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    ${isLocked?`<div class="stage-lock-note">Complete the previous stage to fully unlock — you can still start early.</div>`:''}
+    <div class="stage-body">
+      <div class="stage-body-inner">
+        ${stage.disclaimer?`<div class="disclaimer">⚠️ Visa requirements, fees and rules can change. Always verify current information through official UK government sources (gov.uk) before applying.</div>`:''}
+        ${stage.tasks.map(t=>taskHTML(t, stage)).join('')}
+        <div class="add-task-row">
+          <button class="add-task-btn" data-action="show-add-task" data-stage="${stage.id}">+ Add custom task</button>
+          <div class="add-task-form" data-add-form="${stage.id}">
+            <div class="field-row">
+              <div class="field"><label>Task name</label><input type="text" data-newtask="title" placeholder="e.g. Get medical insurance quote"></div>
+              <div class="field"><label>Deadline</label><input type="date" data-newtask="deadline"></div>
+            </div>
+            <div class="field"><label>Description</label><input type="text" data-newtask="desc" placeholder="Optional description"></div>
+            <button class="expand-save" data-action="add-task" data-stage="${stage.id}">Add task</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderChecklist(){
+  const tasks = allTasks();
+  const done = tasks.filter(t=>t.done).length;
+  document.getElementById('checklist-sub').textContent = `${done} of ${tasks.length} tasks completed · ${overallProgress()}% overall`;
+  document.getElementById('stages-container').innerHTML = state.stages.map(stageHTML).join('');
+}
+
+/* ============================================================
+   RENDER: TIMELINE
+   ============================================================ */
+function renderTimeline(){
+  const items = [];
+  items.push({label:'Pakistan — Journey Started', sub:'', state:'done'});
+  state.stages.forEach(stage=>{
+    const pct = stageProgress(stage);
+    let st = 'upcoming';
+    if(pct===100) st='done';
+    else if(pct>0) st='current';
+    const overdue = stage.tasks.some(t=>!t.done && t.deadline && daysUntil(t.deadline)<0);
+    if(overdue && st!=='done') st='attention';
+    items.push({label:`${stage.icon} ${stage.title}`, sub: pct+'% complete · '+stage.tasks.filter(t=>t.done).length+'/'+stage.tasks.length+' tasks', state:st});
+  });
+  const flightState = state.flight.date ? (daysUntil(state.flight.date)<0?'done':'current') : 'upcoming';
+  items.push({label:'✈️ Flight to the UK', sub: state.flight.date || 'Not booked yet', state:flightState});
+  items.push({label:'🇬🇧 UK Arrival', sub:'Welcome to your new life', state: stageProgress(state.stages.find(s=>s.id==='arrival'))===100?'done':'upcoming'});
+
+  document.getElementById('timeline-list').innerHTML = items.map(it=>{
+    let dotClass = it.state, icon='';
+    if(it.state==='done') icon='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+    else if(it.state==='current') icon='';
+    else if(it.state==='attention') icon='!';
+    return `<div class="timeline-item">
+      <div class="timeline-dot ${dotClass}">${icon}</div>
+      <div class="timeline-label ${it.state==='upcoming'?'faint':''}">${esc(it.label)}</div>
+      <div class="timeline-sub">${esc(it.sub)}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   RENDER: SPENDING
+   ============================================================ */
+function renderSpending(){
+  const total = totalSpentIn(state.currency);
+  const alt = state.currency==='GBP' ? totalSpentIn('PKR') : totalSpentIn('GBP');
+  document.getElementById('spend-total-main').textContent = fmtMoney(total, state.currency);
+  document.getElementById('spend-total-alt').textContent = fmtMoney(alt, state.currency==='GBP'?'PKR':'GBP');
+  document.getElementById('rate-pill-val').textContent = state.exchangeRate;
+
+  renderBarChart('spend-bars');
+
+  // filter category options
+  const catSel = document.getElementById('filter-category');
+  if(catSel.options.length<=1){
+    CATEGORIES.forEach(c=>{
+      const o = document.createElement('option'); o.value=c.id; o.textContent=c.label; catSel.appendChild(o);
+    });
+  }
+
+  renderExpenseList();
+}
+
+function renderExpenseList(){
+  let items = allExpenseTasks();
+  const cat = document.getElementById('filter-category').value;
+  const sort = document.getElementById('filter-sort').value;
+  const q = document.getElementById('filter-search').value.trim().toLowerCase();
+  if(cat) items = items.filter(t=>t.expense.category===cat);
+  if(q) items = items.filter(t=> (t.expense.description||'').toLowerCase().includes(q) || t.title.toLowerCase().includes(q));
+  items = items.map(t=>({...t, convAmount: convert(t.expense.amount, t.expense.currency, state.currency)}));
+  if(sort==='date-desc') items.sort((a,b)=>(b.expense.date||'').localeCompare(a.expense.date||''));
+  if(sort==='date-asc') items.sort((a,b)=>(a.expense.date||'').localeCompare(b.expense.date||''));
+  if(sort==='amount-desc') items.sort((a,b)=>b.convAmount-a.convAmount);
+  if(sort==='amount-asc') items.sort((a,b)=>a.convAmount-b.convAmount);
+
+  const el = document.getElementById('expense-list-card');
+  if(!items.length){
+    el.innerHTML = `<div class="empty"><h4>No expenses yet</h4><p>Start tracking your UK study journey expenses from any task in your checklist.</p></div>`;
+    return;
+  }
+  el.innerHTML = items.map(t=>{
+    const c = catMap[t.expense.category] || catMap.other;
+    return `<div class="expense-row">
+      <div class="expense-cat-dot" style="background:${c.color};"></div>
+      <div class="expense-info">
+        <div class="expense-title">${esc(t.expense.description || t.title)}</div>
+        <div class="expense-meta">${esc(c.label)} · ${esc(t.expense.date||'No date')} · ${esc(t.title)}</div>
+      </div>
+      <div class="expense-amount">${fmtMoney(t.convAmount, state.currency)}</div>
+      <div class="expense-tools">
+        <button class="icon-btn" data-action="goto-edit" data-task="${t.id}" title="Edit">✏️</button>
+        <button class="icon-btn" data-action="delete-expense" data-task="${t.id}" title="Delete">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   RENDER: TRAVEL
+   ============================================================ */
+function renderTravel(){
+  const f = state.flight;
+  document.getElementById('bp-dep-code').textContent = f.depCode || '—';
+  document.getElementById('bp-dep-city').textContent = (f.depCity||'—') + ', ' + (f.depCountry||'');
+  document.getElementById('bp-arr-code').textContent = f.arrCode || '—';
+  document.getElementById('bp-arr-city').textContent = (f.arrCity||'—') + ', ' + (f.arrCountry||'');
+  document.getElementById('bp-date').textContent = f.date || 'Not set';
+  document.getElementById('bp-airline').textContent = f.airline || '—';
+  document.getElementById('bp-flightno').textContent = f.flightNumber || '—';
+  document.getElementById('bp-deptime').textContent = f.depTime || '—';
+  document.getElementById('bp-arrtime').textContent = f.arrTime || '—';
+  document.getElementById('bp-baggage').textContent = f.baggage || 'Not set';
+  document.getElementById('bp-cost').textContent = f.cost ? fmtMoney(Number(f.cost), f.costCurrency||'GBP') : 'Not set';
+
+  document.getElementById('docs-checklist').innerHTML = state.docs.map(t=>simpleCheckHTML(t,'docs')).join('');
+  document.getElementById('packing-checklist').innerHTML = state.packing.map(t=>simpleCheckHTML(t,'packing')).join('');
+}
+
+function simpleCheckHTML(task, listKey){
+  return `<div class="task" data-task-id="${task.id}">
+    <button class="task-check ${task.done?'done':''}" data-action="toggle-simple" data-list="${listKey}" data-task="${task.id}">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+    </button>
+    <div class="task-main"><div class="task-title ${task.done?'done':''}">${esc(task.title)}</div></div>
+  </div>`;
+}
+
+function renderFlightForm(){
+  const f = state.flight;
+  document.getElementById('flight-form').innerHTML = `
+    <div class="field-row">
+      <div class="field"><label>Departure city</label><input type="text" data-ff="depCity" value="${esc(f.depCity)}"></div>
+      <div class="field"><label>Departure code</label><input type="text" data-ff="depCode" value="${esc(f.depCode)}" maxlength="4" style="text-transform:uppercase;"></div>
+      <div class="field"><label>Arrival city</label><input type="text" data-ff="arrCity" value="${esc(f.arrCity)}"></div>
+      <div class="field"><label>Arrival code</label><input type="text" data-ff="arrCode" value="${esc(f.arrCode)}" maxlength="4" style="text-transform:uppercase;"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Flight date</label><input type="date" data-ff="date" value="${f.date}"></div>
+      <div class="field"><label>Airline</label><input type="text" data-ff="airline" value="${esc(f.airline)}"></div>
+      <div class="field"><label>Flight number</label><input type="text" data-ff="flightNumber" value="${esc(f.flightNumber)}"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Departure time</label><input type="time" data-ff="depTime" value="${f.depTime}"></div>
+      <div class="field"><label>Arrival time</label><input type="time" data-ff="arrTime" value="${f.arrTime}"></div>
+      <div class="field"><label>Baggage allowance</label><input type="text" data-ff="baggage" value="${esc(f.baggage)}" placeholder="e.g. 30kg checked"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Booking cost</label><input type="number" data-ff="cost" value="${f.cost}" min="0" step="0.01"></div>
+      <div class="field"><label>Currency</label>
+        <select data-ff="costCurrency"><option value="GBP" ${f.costCurrency==='GBP'?'selected':''}>GBP £</option><option value="PKR" ${f.costCurrency==='PKR'?'selected':''}>PKR ₨</option></select>
+      </div>
+    </div>
+    <button class="expand-save" id="save-flight-btn">Save flight details</button>
+  `;
+}
+
+/* ============================================================
+   RENDER: SETTINGS
+   ============================================================ */
+function renderSettings(){
+  document.getElementById('settings-currency').value = state.currency;
+  document.getElementById('settings-rate').value = state.exchangeRate;
+  document.getElementById('p-name').value = state.profile.name;
+  document.getElementById('p-university').value = state.profile.university;
+  document.getElementById('p-course').value = state.profile.course;
+  document.getElementById('p-intake').value = state.profile.intake;
+  document.getElementById('p-depcity').value = state.profile.depCity;
+  document.getElementById('p-ukcity').value = state.profile.ukCity;
+}
+
+/* ============================================================
+   MASTER RENDER
+   ============================================================ */
+function render(){
+  renderCurrencyToggles();
+  renderDashboard();
+  renderChecklist();
+  renderTimeline();
+  renderSpending();
+  renderTravel();
+  renderFlightForm();
+  renderSettings();
+}
+
+/* ============================================================
+   EVENT DELEGATION
+   ============================================================ */
+document.getElementById('main').addEventListener('click', (e)=>{
+  const t = e.target.closest('[data-action]');
+  if(!t) return;
+  const action = t.dataset.action;
+
+  if(action==='toggle'){
+    const found = findTask(t.dataset.task);
+    if(found){ found.task.done = !found.task.done; saveState(); render(); toast(found.task.done?'Marked complete':'Marked incomplete'); }
+  }
+  else if(action==='toggle-simple'){
+    const listKey = t.dataset.list;
+    const list = state[listKey];
+    const item = list.find(x=>x.id===t.dataset.task);
+    if(item){ item.done = !item.done; saveState(); renderTravel(); }
+  }
+  else if(action==='toggle-stage'){
+    state.openStage = (state.openStage===t.dataset.stage) ? null : t.dataset.stage;
+    renderChecklist();
+  }
+  else if(action==='expand'){
+    const found = findTask(t.dataset.task);
+    if(found){ found.task._expanded = !found.task._expanded; renderChecklist(); }
+  }
+  else if(action==='save-task'){
+    const found = findTask(t.dataset.task);
+    if(!found) return;
+    const wrap = t.closest('.task-expand');
+    const task = found.task;
+    task.deadline = wrap.querySelector('[data-field="deadline"]').value;
+    task.notes = wrap.querySelector('[data-field="notes"]').value;
+    const amt = wrap.querySelector('[data-field="exp-amount"]').value;
+    if(amt && Number(amt)>0){
+      task.expense = {
+        amount: Number(amt),
+        currency: wrap.querySelector('[data-field="exp-currency"]').value,
+        category: wrap.querySelector('[data-field="exp-category"]').value,
+        description: wrap.querySelector('[data-field="exp-desc"]').value,
+        date: wrap.querySelector('[data-field="exp-date"]').value,
+      };
+    } else {
+      task.expense = null;
+    }
+    task._expanded = false;
+    saveState(); render(); toast('Task updated');
+  }
+  else if(action==='delete-task'){
+    const stage = state.stages.find(s=>s.tasks.some(x=>x.id===t.dataset.task));
+    if(stage && confirm('Remove this custom task?')){
+      stage.tasks = stage.tasks.filter(x=>x.id!==t.dataset.task);
+      saveState(); render(); toast('Task removed');
+    }
+  }
+  else if(action==='show-add-task'){
+    const form = document.querySelector(`[data-add-form="${t.dataset.stage}"]`);
+    form.classList.toggle('open');
+  }
+  else if(action==='add-task'){
+    const stage = state.stages.find(s=>s.id===t.dataset.stage);
+    const form = document.querySelector(`[data-add-form="${t.dataset.stage}"]`);
+    const title = form.querySelector('[data-newtask="title"]').value.trim();
+    if(!title){ toast('Enter a task name'); return; }
+    const desc = form.querySelector('[data-newtask="desc"]').value.trim();
+    const deadline = form.querySelector('[data-newtask="deadline"]').value;
+    const newTask = defaultTask(title, desc);
+    newTask.deadline = deadline;
+    newTask.custom = true;
+    stage.tasks.push(newTask);
+    saveState(); render(); toast('Custom task added');
+  }
+  else if(action==='goto-edit'){
+    const found = findTask(t.dataset.task);
+    if(found){
+      state.openStage = found.stage.id;
+      found.task._expanded = true;
+      goToPage('checklist');
+      render();
+      setTimeout(()=>{ document.querySelector(`[data-task-id="${found.task.id}"]`)?.scrollIntoView({behavior:'smooth', block:'center'}); }, 100);
+    }
+  }
+  else if(action==='delete-expense'){
+    const found = findTask(t.dataset.task);
+    if(found && confirm('Delete this expense?')){
+      found.task.expense = null;
+      saveState(); render(); toast('Expense deleted');
+    }
+  }
+});
+
+['filter-category','filter-sort'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', renderExpenseList);
+});
+document.getElementById('filter-search').addEventListener('input', renderExpenseList);
+
+document.getElementById('edit-flight-btn').addEventListener('click', ()=>{
+  document.getElementById('flight-form').classList.toggle('open');
+});
+document.getElementById('main').addEventListener('click', (e)=>{
+  if(e.target.id==='save-flight-btn'){
+    document.querySelectorAll('[data-ff]').forEach(inp=>{
+      state.flight[inp.dataset.ff] = inp.value;
+    });
+    saveState(); render(); toast('Flight details saved');
+    document.getElementById('flight-form').classList.remove('open');
+  }
+});
+
+document.getElementById('settings-currency').addEventListener('change', (e)=>{
+  state.currency = e.target.value; saveState(); render();
+});
+document.getElementById('settings-rate').addEventListener('change', (e)=>{
+  const v = Number(e.target.value);
+  if(v>0){ state.exchangeRate = v; saveState(); render(); toast('Exchange rate updated'); }
+});
+document.getElementById('save-profile-btn').addEventListener('click', ()=>{
+  state.profile.name = document.getElementById('p-name').value;
+  state.profile.university = document.getElementById('p-university').value;
+  state.profile.course = document.getElementById('p-course').value;
+  state.profile.intake = document.getElementById('p-intake').value;
+  state.profile.depCity = document.getElementById('p-depcity').value;
+  state.profile.ukCity = document.getElementById('p-ukcity').value;
+  saveState(); render(); toast('Profile saved');
+});
+document.getElementById('reset-btn').addEventListener('click', async ()=>{
+  if(confirm('Reset your entire journey? This cannot be undone.')){
+    state = defaultState();
+    await window.storage.set('journey-state', JSON.stringify(state), false);
+    render(); toast('Journey reset');
+  }
+});
+document.getElementById('export-checklist-btn').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'uk-journey-checklist.json';
+  a.click();
+});
+document.getElementById('export-expenses-btn').addEventListener('click', ()=>{
+  let rows = [['Task','Category','Amount','Currency','Description','Date']];
+  allExpenseTasks().forEach(t=>{
+    rows.push([t.title, catMap[t.expense.category]?.label||'', t.expense.amount, t.expense.currency, t.expense.description||'', t.expense.date||'']);
+  });
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'uk-journey-expenses.csv';
+  a.click();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+loadState();
+</script>
+</body>
+</html>
